@@ -1,0 +1,51 @@
+# ==========================================
+# 1. Cursor / AI 协作配置 (建议纳入版本控制)
+# ==========================================
+# 项目级 AI 规则文件，强烈建议提交到 Git，方便团队共享
+!.cursorrules
+!.cursor/
+
+# ==========================================
+# 2. 敏感信息与密钥 (绝对禁止提交)
+# ==========================================
+# 包含 API Key、密码、Token 的环境变量文件
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ==========================================
+# 3. 操作系统与编辑器垃圾文件
+# ==========================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# VS Code / Cursor 本地状态文件 (不需要提交)
+.vscode/settings.json
+.cursor/settings.json
+
+# ==========================================
+# 4. 基础架构 / IaC 临时与状态文件 (防止误操作)
+# ==========================================
+# Terraform 状态文件 (包含敏感云资源信息)
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Ansible 重试文件
+*.retry
+
+# Python / Node.js 依赖与构建缓存
+__pycache__/
+*.py[cod]
+node_modules/
+dist/
+build/

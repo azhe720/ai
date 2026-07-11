@@ -1,0 +1,27 @@
+# 强制要求 pre-commit 版本，避免不同环境差异
+minimum_pre_commit_version: '3.0.0'
+
+repos:
+  # 1. 通用安全与规范防线 (必装)
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: check-yaml              # 检查 YAML 语法 (防止 Terraform/K8s 配置写错)
+      - id: check-json              # 检查 JSON 语法 (如 OpenAPI 规范)
+      - id: end-of-file-fixer       # 确保文件末尾有换行符
+      - id: trailing-whitespace     # 移除行尾多余空格
+      - id: detect-private-key      # 拦截明文私钥文件 (*.pem, *.key)
+      - id: check-merge-conflict    # 拦截未解决的 Git 合并冲突标记
+
+  # 2. 敏感信息与密钥扫描防线 (核心安全)
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.0
+    hooks:
+      - id: gitleaks                # 扫描代码中的密码、API Key、Token 等
+
+  # 3. 基础架构 / IaC 专属防线
+  - repo: https://github.com/antonbabenko/pre-commit-terraform
+    rev: v1.83.6
+    hooks:
+      - id: terraform_fmt           # 自动格式化 Terraform 代码
+      - id: terraform_validate      # 验证 Terraform 配置语法是否合法
